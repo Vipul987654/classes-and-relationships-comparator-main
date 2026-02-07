@@ -1,0 +1,113 @@
+{
+    "Library_Management": {
+        "stories": [
+            {
+                "story_id": 1,
+                "classes": [
+                    "Librarian",
+                    "Book",
+                    "Catalog",
+                    "BookCopy",
+                    "ISBN"
+                ],
+                "relationships": [
+                    {
+                        "source": "Librarian",
+                        "relation": "manages",
+                        "target": "Catalog"
+                    },
+                    {
+                        "source": "Catalog",
+                        "relation": "contains",
+                        "target": "Book"
+                    },
+                    {
+                        "source": "Book",
+                        "relation": "has",
+                        "target": "ISBN"
+                    },
+                    {
+                        "source": "Book",
+                        "relation": "has_copies",
+                        "target": "BookCopy"
+                    }
+                ]
+            },
+            {
+                "story_id": 2,
+                "classes": [
+                    "Member",
+                    "BookCopy",
+                    "Loan",
+                    "DueDate",
+                    "Fine"
+                ],
+                "relationships": [
+                    {
+                        "source": "Member",
+                        "relation": "borrows",
+                        "target": "BookCopy"
+                    },
+                    {
+                        "source": "Member",
+                        "relation": "creates",
+                        "target": "Loan"
+                    },
+                    {
+                        "source": "Loan",
+                        "relation": "includes",
+                        "target": "BookCopy"
+                    },
+                    {
+                        "source": "Loan",
+                        "relation": "has",
+                        "target": "DueDate"
+                    },
+                    {
+                        "source": "Loan",
+                        "relation": "may_incur",
+                        "target": "Fine"
+                    }
+                ]
+            },
+            {
+                "story_id": 3,
+                "classes": [
+                    "Member",
+                    "SearchQuery",
+                    "Book",
+                    "Author",
+                    "Genre",
+                    "SearchResults"
+                ],
+                "relationships": [
+                    {
+                        "source": "Member",
+                        "relation": "submits",
+                        "target": "SearchQuery"
+                    },
+                    {
+                        "source": "SearchQuery",
+                        "relation": "finds",
+                        "target": "Book"
+                    },
+                    {
+                        "source": "Book",
+                        "relation": "written_by",
+                        "target": "Author"
+                    },
+                    {
+                        "source": "Book",
+                        "relation": "categorized_as",
+                        "target": "Genre"
+                    },
+                    {
+                        "source": "SearchQuery",
+                        "relation": "returns",
+                        "target": "SearchResults"
+                    }
+                ]
+            }
+        ]
+    }
+}

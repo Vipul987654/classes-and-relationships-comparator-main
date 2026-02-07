@@ -1,0 +1,102 @@
+{
+    "Library_Management": {
+        "stories": [
+            {
+                "story_id": 1,
+                "classes": [
+                    "Librarian",
+                    "Book",
+                    "BookDatabase",
+                    "PhysicalBook"
+                ],
+                "relationships": [
+                    {
+                        "source": "Librarian",
+                        "relation": "manages",
+                        "target": "BookDatabase"
+                    },
+                    {
+                        "source": "BookDatabase",
+                        "relation": "stores",
+                        "target": "Book"
+                    },
+                    {
+                        "source": "Book",
+                        "relation": "exists_as",
+                        "target": "PhysicalBook"
+                    }
+                ]
+            },
+            {
+                "story_id": 2,
+                "classes": [
+                    "User",
+                    "PhysicalBook",
+                    "BorrowTransaction",
+                    "ReturnDate",
+                    "LateFee",
+                    "Receipt"
+                ],
+                "relationships": [
+                    {
+                        "source": "User",
+                        "relation": "checks_out",
+                        "target": "PhysicalBook"
+                    },
+                    {
+                        "source": "BorrowTransaction",
+                        "relation": "records",
+                        "target": "PhysicalBook"
+                    },
+                    {
+                        "source": "BorrowTransaction",
+                        "relation": "specifies",
+                        "target": "ReturnDate"
+                    },
+                    {
+                        "source": "BorrowTransaction",
+                        "relation": "calculates",
+                        "target": "LateFee"
+                    },
+                    {
+                        "source": "User",
+                        "relation": "receives",
+                        "target": "Receipt"
+                    }
+                ]
+            },
+            {
+                "story_id": 3,
+                "classes": [
+                    "User",
+                    "Search",
+                    "Book",
+                    "Writer",
+                    "Category"
+                ],
+                "relationships": [
+                    {
+                        "source": "User",
+                        "relation": "performs",
+                        "target": "Search"
+                    },
+                    {
+                        "source": "Search",
+                        "relation": "locates",
+                        "target": "Book"
+                    },
+                    {
+                        "source": "Book",
+                        "relation": "authored_by",
+                        "target": "Writer"
+                    },
+                    {
+                        "source": "Book",
+                        "relation": "belongs_to",
+                        "target": "Category"
+                    }
+                ]
+            }
+        ]
+    }
+}

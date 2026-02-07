@@ -1,0 +1,144 @@
+{
+    "E-Commerce_System": {
+        "stories": [
+            {
+                "story_id": 1,
+                "classes": [
+                    "User",
+                    "Product",
+                    "ShoppingCart",
+                    "CartItem"
+                ],
+                "relationships": [
+                    {
+                        "source": "User",
+                        "relation": "browses",
+                        "target": "Product"
+                    },
+                    {
+                        "source": "User",
+                        "relation": "has",
+                        "target": "ShoppingCart"
+                    },
+                    {
+                        "source": "ShoppingCart",
+                        "relation": "contains",
+                        "target": "CartItem"
+                    },
+                    {
+                        "source": "CartItem",
+                        "relation": "references",
+                        "target": "Product"
+                    }
+                ]
+            },
+            {
+                "story_id": 2,
+                "classes": [
+                    "User",
+                    "ShoppingCart",
+                    "Order",
+                    "Payment",
+                    "PaymentProcessor"
+                ],
+                "relationships": [
+                    {
+                        "source": "User",
+                        "relation": "creates",
+                        "target": "Order"
+                    },
+                    {
+                        "source": "ShoppingCart",
+                        "relation": "converts_to",
+                        "target": "Order"
+                    },
+                    {
+                        "source": "Order",
+                        "relation": "requires",
+                        "target": "Payment"
+                    },
+                    {
+                        "source": "Payment",
+                        "relation": "processed_by",
+                        "target": "PaymentProcessor"
+                    }
+                ]
+            },
+            {
+                "story_id": 3,
+                "classes": [
+                    "Admin",
+                    "Product",
+                    "Category",
+                    "ProductImage",
+                    "Stock"
+                ],
+                "relationships": [
+                    {
+                        "source": "Admin",
+                        "relation": "manages",
+                        "target": "Product"
+                    },
+                    {
+                        "source": "Product",
+                        "relation": "belongs_to",
+                        "target": "Category"
+                    },
+                    {
+                        "source": "Product",
+                        "relation": "displays",
+                        "target": "ProductImage"
+                    },
+                    {
+                        "source": "Admin",
+                        "relation": "monitors",
+                        "target": "Stock"
+                    },
+                    {
+                        "source": "Stock",
+                        "relation": "tracks",
+                        "target": "Product"
+                    }
+                ]
+            },
+            {
+                "story_id": 4,
+                "classes": [
+                    "Customer",
+                    "Order",
+                    "DeliveryService",
+                    "Address",
+                    "TrackingNumber",
+                    "EmailNotification"
+                ],
+                "relationships": [
+                    {
+                        "source": "Customer",
+                        "relation": "places",
+                        "target": "Order"
+                    },
+                    {
+                        "source": "Order",
+                        "relation": "shipped_by",
+                        "target": "DeliveryService"
+                    },
+                    {
+                        "source": "DeliveryService",
+                        "relation": "delivers_to",
+                        "target": "Address"
+                    },
+                    {
+                        "source": "Order",
+                        "relation": "has",
+                        "target": "TrackingNumber"
+                    },
+                    {
+                        "source": "EmailNotification",
+                        "relation": "sent_to",
+                        "target": "Customer"
+                    }
+                ]
+            }
+        ]
+    }
+}

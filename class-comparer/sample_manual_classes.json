@@ -1,0 +1,162 @@
+{
+    "E-Commerce_System": {
+        "stories": [
+            {
+                "story_id": 1,
+                "classes": [
+                    "User",
+                    "Product",
+                    "ShoppingCart",
+                    "CartItem",
+                    "Inventory"
+                ],
+                "relationships": [
+                    {
+                        "source": "User",
+                        "relation": "browses",
+                        "target": "Product"
+                    },
+                    {
+                        "source": "User",
+                        "relation": "has",
+                        "target": "ShoppingCart"
+                    },
+                    {
+                        "source": "ShoppingCart",
+                        "relation": "contains",
+                        "target": "CartItem"
+                    },
+                    {
+                        "source": "CartItem",
+                        "relation": "references",
+                        "target": "Product"
+                    },
+                    {
+                        "source": "Product",
+                        "relation": "tracked_by",
+                        "target": "Inventory"
+                    }
+                ]
+            },
+            {
+                "story_id": 2,
+                "classes": [
+                    "User",
+                    "ShoppingCart",
+                    "Order",
+                    "Payment",
+                    "PaymentGateway",
+                    "OrderConfirmation"
+                ],
+                "relationships": [
+                    {
+                        "source": "User",
+                        "relation": "creates",
+                        "target": "Order"
+                    },
+                    {
+                        "source": "ShoppingCart",
+                        "relation": "converts_to",
+                        "target": "Order"
+                    },
+                    {
+                        "source": "Order",
+                        "relation": "requires",
+                        "target": "Payment"
+                    },
+                    {
+                        "source": "Payment",
+                        "relation": "processes_through",
+                        "target": "PaymentGateway"
+                    },
+                    {
+                        "source": "Order",
+                        "relation": "generates",
+                        "target": "OrderConfirmation"
+                    }
+                ]
+            },
+            {
+                "story_id": 3,
+                "classes": [
+                    "Admin",
+                    "Product",
+                    "Category",
+                    "ProductImage",
+                    "Inventory",
+                    "PriceHistory"
+                ],
+                "relationships": [
+                    {
+                        "source": "Admin",
+                        "relation": "manages",
+                        "target": "Product"
+                    },
+                    {
+                        "source": "Product",
+                        "relation": "belongs_to",
+                        "target": "Category"
+                    },
+                    {
+                        "source": "Product",
+                        "relation": "displays",
+                        "target": "ProductImage"
+                    },
+                    {
+                        "source": "Admin",
+                        "relation": "updates",
+                        "target": "Inventory"
+                    },
+                    {
+                        "source": "Product",
+                        "relation": "maintains",
+                        "target": "PriceHistory"
+                    }
+                ]
+            },
+            {
+                "story_id": 4,
+                "classes": [
+                    "Customer",
+                    "Order",
+                    "Shipping",
+                    "Address",
+                    "TrackingInfo",
+                    "Notification"
+                ],
+                "relationships": [
+                    {
+                        "source": "Customer",
+                        "relation": "places",
+                        "target": "Order"
+                    },
+                    {
+                        "source": "Order",
+                        "relation": "shipped_via",
+                        "target": "Shipping"
+                    },
+                    {
+                        "source": "Shipping",
+                        "relation": "delivers_to",
+                        "target": "Address"
+                    },
+                    {
+                        "source": "Shipping",
+                        "relation": "provides",
+                        "target": "TrackingInfo"
+                    },
+                    {
+                        "source": "Order",
+                        "relation": "sends",
+                        "target": "Notification"
+                    },
+                    {
+                        "source": "Notification",
+                        "relation": "notifies",
+                        "target": "Customer"
+                    }
+                ]
+            }
+        ]
+    }
+}
